@@ -13,11 +13,14 @@ from core.cli import (
 )
 
 from core.task_manager import get_task_name
+from criteria.rubric_generator import generate_basic_rubric
+
 
 def main():
     display_header()
     display_menu()
 
+    
     while True:
         choice = get_user_choice()
         task_name = get_task_name(choice)
@@ -32,6 +35,13 @@ def main():
 
     print("\nEvaluation input collected successfully.")
     print(evaluation_inputs)
+
+    rubric = generate_basic_rubric(evaluation_inputs["original_prompt"])
+
+    print("\nGenerated Evaluation Rubric:")
+
+    for number, criterion in enumerate(rubric, start=1):
+        print(f"{number}. {criterion}")
 
     print("\nThank you for using MAEF.")
 
