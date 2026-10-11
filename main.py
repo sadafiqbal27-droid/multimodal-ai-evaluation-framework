@@ -13,7 +13,10 @@ from core.cli import (
 )
 
 from core.task_manager import get_task_name
-from criteria.rubric_generator import generate_basic_rubric
+from criteria.rubric_generator import (
+    generate_basic_rubric,
+    generate_weighted_rubric,
+)
 
 
 def main():
@@ -42,6 +45,15 @@ def main():
 
     for number, criterion in enumerate(rubric, start=1):
         print(f"{number}. {criterion}")
+
+    weighted_rubric = generate_weighted_rubric(
+        evaluation_inputs["original_prompt"]
+    )
+
+    print("\nWeighted Evaluation Rubric:")
+
+    for number, criterion in enumerate(weighted_rubric, start=1):
+        print(f"{number}. {criterion['name']} — Weight: {criterion['weight']:.2f}")
 
     print("\nThank you for using MAEF.")
 

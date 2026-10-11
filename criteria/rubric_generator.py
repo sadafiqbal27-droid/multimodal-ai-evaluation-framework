@@ -29,3 +29,26 @@ def generate_basic_rubric(prompt):
         rubric.append("Are black clouds visible?")
 
     return rubric
+
+      
+def generate_weighted_rubric(prompt):
+    """Generate rubric criteria with equal weights totaling 100."""
+
+    questions = generate_basic_rubric(prompt)
+
+    if not questions:
+        return []
+
+    weight = 100 / len(questions)
+
+    weighted_rubric = []
+
+    for question in questions:
+        criterion = {
+            "name": question,
+            "weight": weight
+        }
+
+        weighted_rubric.append(criterion)
+
+    return weighted_rubric
