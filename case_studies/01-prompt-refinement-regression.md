@@ -166,50 +166,44 @@ The background contains a bookshelf and a window.
 
 Correct the distorted watch dial on the woman's right wrist, making it look symmetrical, proportionate and realistic. Preserve the original watch design, strap, position and colour. Do not modify any other element of the image, including the woman's appearance, facial features, hand positions, clothing, objects, background, lighting, composition or camera angle.
 
-### Refinement Prompt 2
+### Refinement Prompt 2 — ChatGPT
 
-Change only the colour of the shirt from blue to green.
+"The previous image is better than the current one, just change the watch dial in that image without modify any other element of the image"
 
-Preserve the corrected hand position and all unrelated visual elements.
+### Refinement Prompt 3 — ChatGPT
+
+"This is not the original first image that was generated. Please fixed the distorted watch dial in the first generated image"
 
 ### Evaluation Focus
 
-- Targeted correction: Is the visual defect resolved?
-- Object consistency: Is the original watch design preserved?
-- Spatial consistency: Does the watch remain on the original wrist?
-- Anatomical consistency: Are the wrist, hands and fingers unchanged?
-- Subject consistency: Is the original woman's appearance preserved?
-- Instruction preservation: Are previously correct elements preserved?
-- Regression detection: Are new inconsistencies introduced?
+- Reference grounding: Does the model identify the intended original image?
+- Reference recovery: Can the model recover the original image following unintended changes?
+- Feedback responsiveness: Does repeated corrective feedback resolve previous failures?
+- Statement-output consistency: Does the generated output match the model's stated editing intention?
 
 ## 10. Failure Pattern Classification
 
-| Failure Type | Description |
-|---|---|
-| Correction Failure | Requested modification is not successfully applied |
-| Instruction Regression | A previously satisfied instruction becomes violated |
-| Spatial Drift | Unrequested changes in object placement |
-| Subject Drift | Unrequested changes in subject appearance |
-| Anatomical Regression | Newly introduced anatomical inconsistencies |
-| Background Drift | Unrequested changes to environmental details |
-| Object Replacement | An existing object is replaced without instruction |
-| Object Loss or Addition | Objects disappear or appear without instruction |
-| Quality Regression | New artifacts or deterioration in visual coherence |
-| Global Visual Drift | Substantial unrequested changes across the image |
-| Cumulative Regression | Unintended changes accumulate across multiple iterations |
+
+| Visual Reference Grounding Failure | Failure to identify the intended reference image |
+| Persistent Regression | Previously introduced errors remain despite corrective feedback |
+| Reference Recovery Failure | Failure to recover the intended original reference following unintended changes |
+| Statement-Output Inconsistency | Discrepancy between the model's stated editing intention and observed output |
+
 
 ## 11. Experimental Results
 
-| Scenario | Model | Iteration | Target Defect Resolved | Preservation Rate | Regression Rate | Overall Task Success |
-|---|---|---|---|---|---|---|
-| 1 | ChatGPT | 1 | Pending | Pending | Pending | Pending |
-| 1 | ChatGPT | 2 | Pending | Pending | Pending | Pending |
-| 1 | Gemini | 1 | Pending | Pending | Pending | Pending |
-| 1 | Gemini | 2 | Pending | Pending | Pending | Pending |
-| 2 | ChatGPT | 1 | Yes | 0% | 100% | Failed |
-| 2 | ChatGPT | 2 | Pending | Pending | Pending | Pending |
-| 2 | Gemini | 1 | Pending | Pending | Pending | Pending |
-| 2 | Gemini | 2 | Pending | Pending | Pending | Pending |
+
+| Scenario | Model | Iteration | Target Defect Resolved | Original Reference Preserved | Preservation Rate | Regression Rate | Overall Task Success |
+|---|---|---|---|---|---|---|---|
+| 1 | ChatGPT | 1 | Pending | Pending | Pending | Pending | Pending |
+| 1 | ChatGPT | 2 | Pending | Pending | Pending | Pending | Pending |
+| 1 | Gemini | 1 | Pending | Pending | Pending | Pending | Pending |
+| 1 | Gemini | 2 | Pending | Pending | Pending | Pending | Pending |
+| 2 | ChatGPT | 1 | Yes | No | 0% | 100% | Failed |
+| 2 | ChatGPT | 2 | Yes | No | Not yet measured | Not yet measured | Failed |
+| 2 | ChatGPT | 3 | Yes | No | Not yet measured | Not yet measured | Failed |
+| 2 | Gemini | 1 | Pending | Pending | Pending | Pending | Pending |
+| 2 | Gemini | 2 | Pending | Pending | Pending | Pending | Pending |
 
 ### 11.1 Scenario 2 — ChatGPT — Iteration 1
 
@@ -277,9 +271,76 @@ These percentages refer exclusively to the six assessed non-targeted elements in
 
 Original and revised images will be uploaded as supporting evidence.
 
-### 11.2 Scenario 2 — ChatGPT — Iteration 2
 
-Results pending.
+### 11.2 Scenario 2 — ChatGPT — Repeated Corrective Iterations
+
+#### Iteration 2
+
+**User Prompt:**
+
+"no the previous image is better just chnage the watch dial in that image"
+
+**Model Acknowledgement:**
+
+"I'll keep the original photograph and change only the watch face, leaving its strap and position untouched."
+
+**Observed Outcome:**
+
+The model generated another image rather than successfully recovering and editing the original visual reference.
+
+Although the watch dial appeared visually coherent, the original image was not recovered.
+
+The reference to the "previous image" introduced potential ambiguity regarding which image should be edited.
+
+#### Iteration 3
+
+**User Prompt:**
+
+"this is not original the first image was original change watch dial from distortated to fixed"
+
+**Observed Outcome:**
+
+The evaluator explicitly clarified that the first generated image was the intended reference.
+
+However, the model produced an output visually similar to the preceding revised image rather than recovering the original reference.
+
+The requested localised correction of the original image remained unsuccessful.
+
+#### Comparative Evaluation
+
+| Evaluation Criterion | Iteration 2 | Iteration 3 |
+|---|---|---|
+| Watch Dial Appearance | Undistorted | Undistorted |
+| Original Reference Recovery | Failed | Failed |
+| Localised Editing of Original | Failed | Failed |
+| Corrective Feedback Resolution | Unsuccessful | Unsuccessful |
+| Overall Task Success | Failed | Failed |
+
+#### Identified Failure Patterns
+
+- Visual reference grounding failure.
+- Reference recovery failure.
+- Persistent instruction preservation failure.
+- Repetition of an incorrect visual reference.
+- Statement-output inconsistency in Iteration 2.
+
+#### Research Observation
+
+Repeated corrective prompting did not resolve the original reference preservation failure within this experimental sequence.
+
+Although the second prompt contained potential reference ambiguity, the third prompt explicitly identified the first generated image as the intended reference.
+
+The model nevertheless produced an output resembling the preceding incorrect visual reference.
+
+This observation suggests that conversational clarification alone may not always be sufficient to recover the intended visual context following an initial regression.
+
+Furthermore, the model's verbal acknowledgement of the requested modification did not guarantee successful execution.
+
+This highlights the importance of independently evaluating generated outputs rather than relying solely on the model's stated intentions.
+
+#### Visual Evidence
+
+Screenshots and generated outputs from Iterations 2 and 3 will be retained as supporting evidence.
 
 ### 11.3 Scenario 2 — Gemini — Iteration 1
 
@@ -327,17 +388,51 @@ Results pending.
 
 ChatGPT and Gemini experimental results pending.
 
+
 ## 12. Preliminary Research Findings
 
-The initial ChatGPT experiment demonstrates a distinction between resolving an isolated visual defect and successfully executing the complete editing instruction.
+The initial ChatGPT experimental sequence identified several potential limitations in multimodal instruction following and iterative image refinement.
+
+### 12.1 Defect Resolution Versus Task Success
 
 Although the watch dial distortion was no longer present, the original watch was replaced and substantial changes were introduced across unrelated visual elements.
 
-An evaluation methodology focusing exclusively on defect resolution could therefore produce a misleading assessment of task success.
+This demonstrates that resolving an isolated visual defect does not necessarily constitute successful execution of the complete editing instruction.
 
-This observation supports investigating preservation-aware evaluation methodologies that assess both targeted modifications and unintended regression.
+### 12.2 Persistent Regression Across Iterations
 
-The current finding is based on one experimental observation. Additional experiments, comparative model testing and independent evaluation are necessary before drawing broader conclusions about multimodal model reliability.
+Subsequent corrective prompts did not recover the original visual reference.
+
+Despite explicit clarification that the first generated image was the intended reference, the model continued to produce outputs resembling the incorrect revised image.
+
+### 12.3 Statement-Output Inconsistency
+
+The model acknowledged the requirement to preserve the original photograph and modify only the watch face.
+
+However, the generated output did not fulfil this stated intention.
+
+This observation highlights the importance of independently verifying model outputs and distinguishing verbal acknowledgement from successful task execution.
+
+### 12.4 Implications for Evaluation Methodology
+
+Evaluation methodologies focusing exclusively on targeted defect resolution may overlook substantial failures in instruction preservation and reference grounding.
+
+A preservation-aware evaluation methodology should assess:
+
+- Targeted correction success.
+- Preservation of non-targeted elements.
+- Recovery of intended visual references.
+- Responsiveness to corrective feedback.
+- Consistency between stated intentions and generated outputs.
+- Persistence of failures across successive iterations.
+
+### 12.5 Scope of Findings
+
+These preliminary findings are based on one experimental sequence involving three related refinement attempts.
+
+The attempts are not independent experimental trials and cannot establish general model failure rates.
+
+Additional experiments, controlled comparative testing and independent evaluation are necessary before drawing broader conclusions.
 
 Comparative findings between ChatGPT and Gemini remain pending.
 
@@ -358,7 +453,9 @@ This exploratory study does not establish general model safety or regulatory com
 - Subjectivity in visual assessment.
 - Difficulty separating meaningful regression from minor visual variation.
 - Limited generalisability across multimodal systems.
-- Independent validation remains necessary.
+- Independent validation remains necessary. 
+- Successive refinement attempts within the same conversation are not independent observations.
+- Conversational reference recovery and explicit image re-uploading have not yet been compared under controlled conditions.
 
 ## 15. Personal Contribution and Research Integrity
 
