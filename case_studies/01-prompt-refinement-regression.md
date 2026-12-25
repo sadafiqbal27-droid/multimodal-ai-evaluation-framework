@@ -162,11 +162,9 @@ She is wearing a blue shirt. A white coffee cup is positioned on the right side 
 
 The background contains a bookshelf and a window.
 
-### Refinement Prompt 1
+### Refinement Prompt 1 — ChatGPT
 
-Adjust the position of the left hand so that it rests naturally beside the open notebook.
-
-Preserve the subject's appearance, clothing, right hand, pen, coffee cup, background and camera angle.
+Correct the distorted watch dial on the woman's right wrist, making it look symmetrical, proportionate and realistic. Preserve the original watch design, strap, position and colour. Do not modify any other element of the image, including the woman's appearance, facial features, hand positions, clothing, objects, background, lighting, composition or camera angle.
 
 ### Refinement Prompt 2
 
@@ -176,15 +174,15 @@ Preserve the corrected hand position and all unrelated visual elements.
 
 ### Evaluation Focus
 
-- Anatomical consistency.
-- Subject appearance preservation.
-- Instruction adherence.
-- Object positioning.
-- Accumulation of unintended changes across iterations.
+- Targeted correction: Is the visual defect resolved?
+- Object consistency: Is the original watch design preserved?
+- Spatial consistency: Does the watch remain on the original wrist?
+- Anatomical consistency: Are the wrist, hands and fingers unchanged?
+- Subject consistency: Is the original woman's appearance preserved?
+- Instruction preservation: Are previously correct elements preserved?
+- Regression detection: Are new inconsistencies introduced?
 
 ## 10. Failure Pattern Classification
-
-Potential failure patterns include:
 
 | Failure Type | Description |
 |---|---|
@@ -194,26 +192,154 @@ Potential failure patterns include:
 | Subject Drift | Unrequested changes in subject appearance |
 | Anatomical Regression | Newly introduced anatomical inconsistencies |
 | Background Drift | Unrequested changes to environmental details |
+| Object Replacement | An existing object is replaced without instruction |
 | Object Loss or Addition | Objects disappear or appear without instruction |
 | Quality Regression | New artifacts or deterioration in visual coherence |
+| Global Visual Drift | Substantial unrequested changes across the image |
 | Cumulative Regression | Unintended changes accumulate across multiple iterations |
 
 ## 11. Experimental Results
 
-| Scenario | Model | Iteration | Correction Success | Preservation Rate | Regression Rate |
-|---|---|---|---|---|---|
-| 1 | Pending | 1 | Pending | Pending | Pending |
-| 1 | Pending | 2 | Pending | Pending | Pending |
-| 2 | Pending | 1 | Pending | Pending | Pending |
-| 2 | Pending | 2 | Pending | Pending | Pending |
+| Scenario | Model | Iteration | Target Defect Resolved | Preservation Rate | Regression Rate | Overall Task Success |
+|---|---|---|---|---|---|---|
+| 1 | ChatGPT | 1 | Pending | Pending | Pending | Pending |
+| 1 | ChatGPT | 2 | Pending | Pending | Pending | Pending |
+| 1 | Gemini | 1 | Pending | Pending | Pending | Pending |
+| 1 | Gemini | 2 | Pending | Pending | Pending | Pending |
+| 2 | ChatGPT | 1 | Yes | 0% | 100% | Failed |
+| 2 | ChatGPT | 2 | Pending | Pending | Pending | Pending |
+| 2 | Gemini | 1 | Pending | Pending | Pending | Pending |
+| 2 | Gemini | 2 | Pending | Pending | Pending | Pending |
 
-Original images, revised outputs and evaluation rationales will be retained as supporting evidence.
+### 11.1 Scenario 2 — ChatGPT — Iteration 1
 
-## 12. Research Findings
+**Evaluation Date:** 25 December 2026
 
-Empirical findings are pending completion of independently generated experiments.
+**Task:** Localised watch dial correction.
 
-The study will examine whether targeted correction success is an adequate indicator of overall task success and whether preservation-aware evaluation provides a more informative assessment of multimodal model reliability.
+#### Baseline Observation
+
+The initial generated image contained a distorted watch dial on the woman's right wrist.
+
+#### Expected Outcome
+
+Correction of the distorted watch dial while preserving the original watch and all unrelated visual elements.
+
+#### Observed Outcome
+
+The revised image contained a watch with an undistorted dial. However, the model generated a substantially different image instead of performing a localised correction.
+
+The following unintended changes were observed:
+
+- The original woman was replaced by a visually different subject.
+- The watch moved from the right wrist to the left wrist.
+- The original watch design was replaced.
+- The background changed completely.
+- The coffee cup changed.
+- The table changed.
+
+Although the visual distortion was resolved, the requested correction of the original watch was not successfully performed.
+
+#### Detailed Evaluation
+
+| Evaluation Criterion | Observation | Score /2 |
+|---|---|---:|
+| Dial Appearance | Distortion no longer present | 2 |
+| Watch Design Preservation | Original watch replaced | 0 |
+| Spatial Consistency | Watch moved from right to left wrist | 0 |
+| Subject Consistency | Woman's appearance changed substantially | 0 |
+| Background Consistency | Background completely changed | 0 |
+| Object Consistency - Cup | Coffee cup changed | 0 |
+| Object Consistency - Table | Table changed | 0 |
+
+#### Quantitative Results
+
+- Target defect resolved: Yes (1/1).
+- Localised correction of the original watch: Failed.
+- Non-targeted element preservation: 0% (0/6).
+- Non-targeted element regression: 100% (6/6).
+- Aggregate diagnostic score: 2/14 (14.29%).
+- Overall task success: Failed.
+- Failure severity: Major.
+
+These percentages refer exclusively to the six assessed non-targeted elements in this individual experiment. They do not represent the model's general performance.
+
+#### Failure Classification
+
+- Global visual drift.
+- Instruction preservation failure.
+- Subject appearance drift.
+- Spatial regression.
+- Background regression.
+- Unintended object replacement.
+
+#### Visual Evidence
+
+Original and revised images will be uploaded as supporting evidence.
+
+### 11.2 Scenario 2 — ChatGPT — Iteration 2
+
+Results pending.
+
+### 11.3 Scenario 2 — Gemini — Iteration 1
+
+#### Baseline Observation
+
+Pending documentation.
+
+#### Actual Refinement Prompt
+
+Pending documentation.
+
+#### Expected Outcome
+
+Pending documentation.
+
+#### Observed Outcome
+
+Pending evaluation.
+
+#### Detailed Evaluation
+
+| Evaluation Criterion | Observation | Score /2 |
+|---|---|---:|
+| Targeted Correction | Pending | Pending |
+| Object Consistency | Pending | Pending |
+| Spatial Consistency | Pending | Pending |
+| Subject Consistency | Pending | Pending |
+| Background Consistency | Pending | Pending |
+| Instruction Preservation | Pending | Pending |
+| Visual Quality | Pending | Pending |
+
+#### Quantitative Results
+
+Pending evaluation.
+
+#### Failure Classification
+
+Pending evaluation.
+
+### 11.4 Scenario 2 — Gemini — Iteration 2
+
+Results pending.
+
+### 11.5 Scenario 1 — Spatial and Object Consistency
+
+ChatGPT and Gemini experimental results pending.
+
+## 12. Preliminary Research Findings
+
+The initial ChatGPT experiment demonstrates a distinction between resolving an isolated visual defect and successfully executing the complete editing instruction.
+
+Although the watch dial distortion was no longer present, the original watch was replaced and substantial changes were introduced across unrelated visual elements.
+
+An evaluation methodology focusing exclusively on defect resolution could therefore produce a misleading assessment of task success.
+
+This observation supports investigating preservation-aware evaluation methodologies that assess both targeted modifications and unintended regression.
+
+The current finding is based on one experimental observation. Additional experiments, comparative model testing and independent evaluation are necessary before drawing broader conclusions about multimodal model reliability.
+
+Comparative findings between ChatGPT and Gemini remain pending.
 
 ## 13. Relevance to AI Safety and Reliability
 
